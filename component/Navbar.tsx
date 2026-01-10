@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Globe, Menu, X, ChevronDown } from 'lucide-react';
 
 /**
@@ -20,7 +21,7 @@ import { Globe, Menu, X, ChevronDown } from 'lucide-react';
 const Navbar = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isLangOpen, setIsLangOpen] = useState(false);
-    const [language, setLanguage] = useState<'EN' | 'AM'>('EN');
+    const [language, setLanguage] = useState<'EN' | 'AM' | 'HR' | 'OR'>('EN');
     const [scrolled, setScrolled] = useState(false);
 
     const dropdownRef = useRef<HTMLDivElement>(null);
@@ -67,7 +68,7 @@ const Navbar = () => {
         };
     }, [isMenuOpen]);
 
-    const selectLanguage = (lang: 'EN' | 'AM') => {
+    const selectLanguage = (lang: 'EN' | 'AM' | 'HR' | 'OR') => {
         setLanguage(lang);
         setIsLangOpen(false);
     };
@@ -84,7 +85,7 @@ const Navbar = () => {
     const navLinks = [
         { name: 'Home', href: '/' },
         { name: 'About Us', href: '/about' },
-        { name: 'Services', href: '/services' },
+        { name: 'Services', href: '/service' },
         { name: 'News', href: '/news' },
         { name: 'Contact Us', href: '/contact' },
     ];
@@ -106,10 +107,17 @@ const Navbar = () => {
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="flex items-center justify-between h-16 relative">
 
-                        {/* Left Side - Placeholder for symmetry/logo */}
-                        <div className="flex-1 md:flex-none md:w-32 flex items-center justify-start">
-                            <Link href="/" className="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                                LOGO
+                        {/* Left Side - Logo */}
+                        <div className="flex-1 md:flex-none flex items-center justify-start h-full p-2">
+                            <Link href="/" className="flex items-center">
+                                <Image
+                                    src="/police logo 1.svg"
+                                    alt="Police Logo"
+                                    width={180}
+                                    height={50}
+                                    className="h-12 w-auto sm:h-16 md:h-20 lg:h-16 transition-transform duration-300 hover:scale-105"
+                                    priority
+                                />
                             </Link>
                         </div>
 
@@ -197,6 +205,26 @@ const Navbar = () => {
                                             `}
                                         >
                                             Amharic
+                                        </button>
+                                        <button
+                                            onClick={() => selectLanguage('HR')}
+                                            className={`
+                                                w-full text-left px-4 py-2 text-sm font-medium
+                                                ${language === 'HR' ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400' : 'text-gray-700 dark:text-gray-200'}
+                                                hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors
+                                            `}
+                                        >
+                                            Harari
+                                        </button>
+                                        <button
+                                            onClick={() => selectLanguage('OR')}
+                                            className={`
+                                                w-full text-left px-4 py-2 text-sm font-medium
+                                                ${language === 'OR' ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400' : 'text-gray-700 dark:text-gray-200'}
+                                                hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors
+                                            `}
+                                        >
+                                            Oromifa
                                         </button>
                                     </div>
                                 )}

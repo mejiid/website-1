@@ -10,6 +10,8 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --color-police-blue: #1a237e;
+  --color-harari-gold: #ffd700;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -30,6 +32,7 @@ body {
     opacity: 0;
     transform: translateX(-20px);
   }
+
   to {
     opacity: 1;
     transform: translateX(0);
